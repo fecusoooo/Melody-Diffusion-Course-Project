@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+*.py[cod]
+/data/
+/runs/
+/outputs/
+/generated/
+*.log
+*.pt
+*.pth
+*.ckpt
+!pretrained/pop909_transformer_ddpm_20000.pt
