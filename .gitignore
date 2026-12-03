@@ -9,4 +9,4 @@ __pycache__/
 *.pt
 *.pth
 *.ckpt
-!pretrained/pop909_transformer_ddpm_100000.pt
+!pretrained/best.pt
