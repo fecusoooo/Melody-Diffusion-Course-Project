@@ -4,6 +4,21 @@
 
 **本版只发布一个模型：[验证最优权重 `pretrained/best.pt`](pretrained/best.pt)**（约 19.0 MiB）。共训练 500,000 步，每 1,000 步在同一批验证片段上评估一次。三档噪声的平均起音位置音高准确率在**第 484,000 步达到最高（50.11%）**；最后一步为 50.08%。发布文件只含最佳检查点的权重与推理所需的元信息，不含优化器、随机状态或训练数据。
 
+## 已生成的试听样例
+
+无需运行代码，可下载以下 MP3。所有样例使用第 **484,000 步**的最佳模型，在 CPU 上采样，以相同的合成键盘音色、100 BPM 渲染；不是歌手原唱。MIDI 和整数序列也随仓库提供，[参数及来源记录](examples/pop909/transformer_ddpm/best-484000/manifest.json)固定了模型指纹，避免以后更换 `best.pt` 时混淆。
+
+| 示例 | MP3 试听／下载 | MIDI 与样本序列 |
+|---|---|---|
+| 轻噪声重建，`t=64` | [原曲 → 含噪 → 重建](examples/pop909/transformer_ddpm/best-484000/reconstruction/comparison-t64.mp3) | [重建 MIDI](examples/pop909/transformer_ddpm/best-484000/reconstruction/reconstructed-t64.mid) · [三阶段 JSONL](examples/pop909/transformer_ddpm/best-484000/reconstruction/reconstruction-t64.jsonl) |
+| 中等噪声重建，`t=128` | [原曲 → 含噪 → 重建](examples/pop909/transformer_ddpm/best-484000/reconstruction/comparison-t128.mp3) | [重建 MIDI](examples/pop909/transformer_ddpm/best-484000/reconstruction/reconstructed-t128.mid) · [三阶段 JSONL](examples/pop909/transformer_ddpm/best-484000/reconstruction/reconstruction-t128.jsonl) |
+| 从纯噪声生成，种子 17 | [生成旋律](examples/pop909/transformer_ddpm/best-484000/generation/generated-seed17.mp3) | [MIDI](examples/pop909/transformer_ddpm/best-484000/generation/generated-seed17.mid) · [JSONL](examples/pop909/transformer_ddpm/best-484000/generation/generated-seed17.jsonl) |
+| 从纯噪声生成，种子 42 | [生成旋律](examples/pop909/transformer_ddpm/best-484000/generation/generated-seed42.mp3) | [MIDI](examples/pop909/transformer_ddpm/best-484000/generation/generated-seed42.mid) · [JSONL](examples/pop909/transformer_ddpm/best-484000/generation/generated-seed42.jsonl) |
+
+重建对照均选自验证集《丁香花》的 `pop909:034@129`（数据记录小节 130–139），随机种子 17。两份对照音频的 **0:00 为原曲、0:19 为含噪直接解码、0:38 为模型重建**；也可到[重建目录](examples/pop909/transformer_ddpm/best-484000/reconstruction/)单独下载各段。这个片段在 `t=64` 时逐格还原正确；在 `t=128` 时，29 个原曲起音中有 16 个在正确时刻还原了正确音高，仍有错音和额外起音。单例不代表整个验证集；纯噪声生成没有原曲输入，也不计算重建准确率。
+
+GitHub 若不提供音频播放器，点击文件页的 **Download raw file** 下载后播放。两类样例分目录存放，不额外复制模型权重。
+
 ## 先生成一段旋律，不需要下载数据集
 
 以下命令在仓库根目录运行，使用 Python 3.11。Linux 上只想试听时，装 CPU 版 PyTorch 即可：
